@@ -282,6 +282,62 @@ jobs:
           git apply --stat --apply "$RUNNER_TEMP/packer.patch"
           git --no-pager diff -- packer
 
+      # Trials Rising's archives (RedLynx .pak), for the packer that runs on the phone
+      - name: Apply the RedLynx archive reader
+        run: |
+          if [ -f packer/redlynx.py ]; then echo "The reader is in this copy already"; exit 0; fi
+          base64 -d <<'PATCH' | gunzip > "$RUNNER_TEMP/redlynx.patch"
+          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
+          PATCH
+          echo "444feaac53bef9058b52a67b624a916817132b6fa2f05f78d05ef1e970826893  $RUNNER_TEMP/redlynx.patch" | sha256sum -c -
+          git apply --stat --apply "$RUNNER_TEMP/redlynx.patch"
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
