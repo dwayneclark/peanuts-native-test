@@ -503,6 +503,25 @@ jobs:
           echo "4d3567fee36d2938f2f8038d16b947760b001d67668d70e07a272d4f15ffdffd  $RUNNER_TEMP/net.patch" | sha256sum -c -
           git apply --stat --apply "$RUNNER_TEMP/net.patch"
 
+      # Super Mario Odyssey 1.0.0 gives the system a buffer for gameplay videos as it starts, which the host has no use for
+      - name: Apply the gameplay video buffer fix
+        run: |
+          if grep -q 'EnableGamePlayRecordingEPvm' engine/host/hle_oe.c; then echo "The fix is in this copy already"; exit 0; fi
+          base64 -d <<'PATCH' | gunzip > "$RUNNER_TEMP/recording.patch"
+          H4sIAAAAAAAC/7VW23LbNhB911ds/eBS1cWSqItl1TNxHbnOJLJTy31oOxkNRC5FjEmAIUDFaqb/3gVAWRdLk3am9YNMLha7Z29nGfIogkZjwTWwMxQLLvAslkqfxQnOJDYDmB8UV7gI8RnawbA3aEfNZnt4PmQ9
+          H9qtVr/brTQajSP2KrVa7ZjNN2+g0en49T7UzL8hkOD2w3h2c/9wPfZOZr/fdYToSGz333LF5gk+YCDzkIvFeHlSh5MlD1FCvhaC+sJ1EI9AxwjGE8RMVeDsDKY8QRGgPViwFL9XoGQhQuAC1EppTMHZClimixwV
+          eDrOZbGIgaUjuHl3d/UBbq7uHq+mv8HDeHp/d3V3PQaeZjLXCuZSx9WLjVuHSIEgOeGqHA7KnxR6P6KURNaOgyejXXgvoe7GSI7Wei8aZG0peViHmHI9K105WRW+/nUEU+9Xkb5GVYj/C9eLuy1kNVOwIsMcJizn
+          Eu7DlVK4gnaz1WyBN337Hvxmr9mukgtBWbawnBcGwz5MfoJ5EUV0P5K5LXeWsJVDqkzFheCC66lmuS4y8FLGRa313PP7kd+t1mGOdA9Ja0IHTXgk88Znyp6oL3TOhDK2U0xlvjKZoFEyjlhqkXtqGVznyDQ+lqoT
+          q1kFAmuwCsoFK2GzLEtQQ5bL5xUJmAZOScMl2Q+sjRBizPGCAhNFktibQFoqfCLE7W40GJw7hIf6znpMkC3ReSuzouXLHFRqh7qg44+FmbafSeMjpW7TDR+XqemH3Zyu7W6NTPXf9sGWKyeHH8hqHRT/E2caBDUG
+          eLZDSDwqH8UIjvVx30UwpSyimMZSu0ZW9l3R+0Gu2MK50dwFWtol+TdnaVCS1n8PYm14D8XhubmA2/vJmIqktRQwT2TwZHsjdwRI9CW/CGpnUaj6lkeQOUehmeZS1Ne9C6zQsqESxAw+F0j97zFqy63CV8JjC0aj
+          0upMH1oy20flosEO6/TYoNlE9Ac9v3t80excfr1sdo7Nwhl2zb6h33OzbrjQYAjAK9NYAfN3fTu+fu/ZXL8TLNB8yfVqIkP0qnB5CR04PYW90/Gz/sWrWrJULEIyvD4BfNaUU8qjme6UrEDnpDpynl5bmdJtj4a7
+          1VrrfANNy6D57hicgAggNwU35dsgoR2npVl0Fk/L4KkZX19BmZoHQGHwhSACCmKWm7H9o9/9NDK0p1B7uZlT4kzmRpRYkCQ09fvD7BR3VEzGFWnAJbRHljm9cso5iVqkAD9u3aD3Wq3qbpxeWiD8kw2bvJeg1yly
+          SpQMpfMgzTzzoUEOApzt42oKeqbs/EPOM4lcc+Zr4qOqsiDAzNC1o9yImj+RAimthqI2CDHN9MrWxT6ZISrQMrrZRhcUHn1+CAURSxTu87csdFZsLDu7YUohBoWambK0yR8J6HEmM1NZK9l3bdNkyky/KOy+MCuD
+          Rzyw437Ytv9iySUT9Y05cz3ok9k5C54WjlWccZ8+p4hx0FIFp+SUmzWTWWY2QHVU+RsvNfddjwoAAA==
+          PATCH
+          echo "e46e86e53fd6165cd8ef71a8014d3eb022b60a7fed7f7e4d9d0420b9ef77cda6  $RUNNER_TEMP/recording.patch" | sha256sum -c -
+          git apply --stat --apply "$RUNNER_TEMP/recording.patch"
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
